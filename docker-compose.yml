@@ -4,10 +4,12 @@ services:
   db:
     image: postgres:latest
     ports:
-      - "5432:5432"
+      - "5433:5432"
     restart: always
     environment:
       POSTGRES_PASSWORD: Sourav@2005
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
 
 
   #Database management interface

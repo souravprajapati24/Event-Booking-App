@@ -44,7 +44,7 @@ public class TicketType {
     @JoinColumn(name = "event_id")
     private Event event;
 
-    @OneToMany(mappedBy = "ticket_type" , cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "ticketType" , cascade = CascadeType.ALL)
     private List<Ticket> tickets = new ArrayList<>();
 
     @CreatedDate

@@ -8,7 +8,6 @@ import com.sourav.tickets.exception.UserNotFoundException;
 import com.sourav.tickets.repositories.EventRepository;
 import com.sourav.tickets.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,6 +27,7 @@ public class EventServiceImpl implements EventService{
                         String.format("User with Id '%s' not found !" , organizerId)
                 ));
 
+        Event eventToCreate = new Event();
         List<TicketType> ticketTypesToCreate =  request.getTicketTypes()
                 .stream()
                 .map(type->{
@@ -36,15 +36,11 @@ public class EventServiceImpl implements EventService{
                     ticketTypeToCreate.setPrice(type.getPrice());
                     ticketTypeToCreate.setDescription(type.getDescription());
                     ticketTypeToCreate.setTotalAvailable(type.getTotalAvailable());
+                    ticketTypeToCreate.setEvent(eventToCreate);
                     return ticketTypeToCreate;
                 }).toList();
 
-        Event eventToCreate = getEvent(request, organizer, ticketTypesToCreate);
-        return eventRepository.save(eventToCreate);
-    }
 
-    private static Event getEvent(CreateEventRequest request, User organizer, List<TicketType> ticketTypesToCreate) {
-        Event eventToCreate = new Event();
         eventToCreate.setName(request.getName());
         eventToCreate.setStart(request.getStart());
         eventToCreate.setEnd(request.getEnd());
@@ -54,7 +50,7 @@ public class EventServiceImpl implements EventService{
         eventToCreate.setStatus(request.getStatus());
         eventToCreate.setOrganizer(organizer);
         eventToCreate.setTicketTypes(ticketTypesToCreate);
-        return eventToCreate;
+        return eventRepository.save(eventToCreate);
     }
 
 

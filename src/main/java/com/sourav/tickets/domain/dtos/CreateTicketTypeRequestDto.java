@@ -1,6 +1,7 @@
 package com.sourav.tickets.domain.dtos;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,11 +15,9 @@ public class CreateTicketTypeRequestDto {
     @NotBlank(message = "Ticket type Name is required")
     private String name;
 
-    @NotBlank(message = "Price is required")
+    @NotNull(message = "Price is required")
     @PositiveOrZero(message = "Price must me zero or greater")
     private Double price;
     private String description;
-
-
     private Integer totalAvailable;
 }

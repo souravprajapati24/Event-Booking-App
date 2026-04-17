@@ -28,7 +28,7 @@ public class EventController {
     private final EventMapper eventMapper;
     private final EventService eventService;
 
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<CreateEventResponseDto> createEven(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CreateEventRequestDto createEventRequestDto){
